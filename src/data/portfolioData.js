@@ -22,14 +22,14 @@ export const personalInfo = {
   linkedin: 'https://www.linkedin.com/in/thet-naing-oo-7393ba28a',
   linkedinHandle: 'thet-naing-oo',
   // Use "./assets/..." if deploying to /portfolio/ on GitHub Pages
-  profileImage: './assets/profile.png',
+  profileImage: './assets/profile.jpg',
   cvUrl: './assets/Thet_Naing_Oo_CV.pdf',
 };
 
 export const aboutContent = {
-  lead: 'I approach technology from two complementary angles: engineering reliable software systems and using data to understand how those systems—and the problems behind them—actually behave.',
+  lead: 'I approach technology from two complementary angles: engineering reliable software systems and using data to understand how those systems, and the problems behind them actually behave.',
   paragraphs: [
-    'As a third-year undergraduate in Digital Technology & Innovation at Kasem Bundit University (GPA 3.62/4.00), much of my learning happens outside lecture slides—by building real web applications, structuring relational databases, and writing Python code to explore and interpret datasets.',
+    'As a third-year undergraduate in Digital Technology & Innovation at Kasem Bundit University (GPA 3.62/4.00), much of my learning happens outside lecture slides by building real web applications, structuring relational databases, and writing Python code to explore and interpret datasets.',
     'Over the past few years, I have developed community platforms, e-commerce workflows, and personal finance tools using PHP, MySQL, JavaScript, and modern CSS frameworks, while expanding into Django, Laravel, and React. Completing IBM’s Data Science with Python course on Coursera further sharpened my analytical foundation and confirmed my interest in combining software engineering with data science.',
     'Looking ahead to graduation in February 2028, I am actively preparing for international research programs, technical internships, and collaborative engineering environments where I can keep learning and contribute to meaningful, well-built projects.',
   ],
