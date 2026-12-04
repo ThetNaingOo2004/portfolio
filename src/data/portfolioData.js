@@ -22,8 +22,8 @@ export const personalInfo = {
   linkedin: 'https://www.linkedin.com/in/thet-naing-oo-7393ba28a',
   linkedinHandle: 'thet-naing-oo',
   // Use "./assets/..." if deploying to /portfolio/ on GitHub Pages
-  profileImage: './assets/profile.jpg',
-  cvUrl: './assets/Thet_Naing_Oo_CV.pdf',
+  profileImage: './assets/profile.png',
+  cvUrl: './assets/Thet_Naing_Oo_CV2026.pdf',
 };
 
 export const aboutContent = {
