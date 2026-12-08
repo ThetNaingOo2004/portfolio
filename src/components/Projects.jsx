@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
 import { ArrowUpRight, Github, Check, ChevronDown, Lock } from 'lucide-react';
 import SectionHeader from './ui/SectionHeader';
 import ProjectVisual from './ProjectVisual';
@@ -101,82 +100,54 @@ export default function Projects() {
         <div className="space-y-8">
           {/* 01 — Always visible on mobile & desktop */}
           {featured && (
-            <motion.article
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
-              transition={{ duration: 0.45 }}
-              className="grid grid-cols-1 lg:grid-cols-12 bg-white border border-navy-900/12 rounded-2xl overflow-hidden shadow-editorial"
-            >
+            <article className="grid grid-cols-1 lg:grid-cols-12 bg-white border border-navy-900/12 rounded-2xl overflow-hidden shadow-editorial">
               <div className="lg:col-span-5">
                 <ProjectVisual project={featured} />
               </div>
               <div className="lg:col-span-7 p-6 sm:p-9">
                 <ProjectMeta project={featured} />
               </div>
-            </motion.article>
+            </article>
           )}
 
-          {/* Remaining projects — Hidden on mobile until expanded; always visible on md+ */}
+          {/* 02 to 05+ — Hidden on mobile until expanded; always visible on md+ */}
           <div className={`${showAllMobile ? 'block' : 'hidden md:block'} space-y-8`}>
             {(second || third) && (
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                 {second && (
-                  <motion.article
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-80px' }}
-                    transition={{ duration: 0.45 }}
-                    className="lg:col-span-7 bg-white border border-navy-900/12 rounded-2xl overflow-hidden shadow-card flex flex-col"
-                  >
+                  <article className="lg:col-span-7 bg-white border border-navy-900/12 rounded-2xl overflow-hidden shadow-card flex flex-col">
                     <ProjectVisual project={second} />
                     <div className="p-6 sm:p-8 flex-1">
                       <ProjectMeta project={second} />
                     </div>
-                  </motion.article>
+                  </article>
                 )}
 
                 {third && (
-                  <motion.article
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-80px' }}
-                    transition={{ duration: 0.45, delay: 0.08 }}
-                    className="lg:col-span-5 bg-white border border-navy-900/12 rounded-2xl overflow-hidden shadow-card flex flex-col"
-                  >
+                  <article className="lg:col-span-5 bg-white border border-navy-900/12 rounded-2xl overflow-hidden shadow-card flex flex-col">
                     <ProjectVisual project={third} />
                     <div className="p-6 sm:p-8 flex-1">
                       <ProjectMeta project={third} />
                     </div>
-                  </motion.article>
+                  </article>
                 )}
               </div>
             )}
 
             {fourth && (
-              <motion.article
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-80px' }}
-                transition={{ duration: 0.45 }}
-                className="grid grid-cols-1 lg:grid-cols-12 bg-ice-50 border border-navy-900/12 rounded-2xl overflow-hidden shadow-card"
-              >
+              <article className="grid grid-cols-1 lg:grid-cols-12 bg-ice-50 border border-navy-900/12 rounded-2xl overflow-hidden shadow-card">
                 <div className="lg:col-span-5">
                   <ProjectVisual project={fourth} />
                 </div>
                 <div className="lg:col-span-7 p-6 sm:p-9">
                   <ProjectMeta project={fourth} />
                 </div>
-              </motion.article>
+              </article>
             )}
 
             {extraProjects.map((project) => (
-              <motion.article
+              <article
                 key={project.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-80px' }}
-                transition={{ duration: 0.45 }}
                 className="grid grid-cols-1 lg:grid-cols-12 bg-white border border-navy-900/12 rounded-2xl overflow-hidden shadow-editorial"
               >
                 <div className="lg:col-span-5">
@@ -185,7 +156,7 @@ export default function Projects() {
                 <div className="lg:col-span-7 p-6 sm:p-9">
                   <ProjectMeta project={project} />
                 </div>
-              </motion.article>
+              </article>
             ))}
           </div>
         </div>
@@ -230,13 +201,9 @@ export default function Projects() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {academicProjects.map((item, idx) => (
-                <motion.article
+              {academicProjects.map((item) => (
+                <article
                   key={item.id}
-                  initial={{ opacity: 0, y: 14 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-60px' }}
-                  transition={{ duration: 0.35, delay: idx * 0.05 }}
                   className="bg-ice-50 border border-navy-900/10 rounded-2xl p-6 flex flex-col justify-between shadow-card"
                 >
                   <div>
@@ -291,7 +258,7 @@ export default function Projects() {
                       </span>
                     )}
                   </div>
-                </motion.article>
+                </article>
               ))}
             </div>
           </div>

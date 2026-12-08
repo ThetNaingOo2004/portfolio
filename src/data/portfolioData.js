@@ -15,21 +15,21 @@ export const personalInfo = {
   academicLevel: 'Third Year, Second Semester',
   expectedGraduation: 'February 2028',
   // Replace with your preferred email address
-  email: 'thetnaingoo1224@gmail.com',
+  email: 'thetnaingoo.contact@example.com',
   emailIsPlaceholder: true,
   github: 'https://github.com/ThetNaingOo2004',
   githubHandle: 'ThetNaingOo2004',
   linkedin: 'https://www.linkedin.com/in/thet-naing-oo-7393ba28a',
   linkedinHandle: 'thet-naing-oo',
-  // Use "./assets/..." if deploying to /portfolio/ on GitHub Pages
+  // Replace with your photo & CV filenames inside public/assets/
   profileImage: './assets/profile.png',
   cvUrl: './assets/Thet_Naing_Oo_CV2026.pdf',
 };
 
 export const aboutContent = {
-  lead: 'I approach technology from two complementary angles: engineering reliable software systems and using data to understand how those systems, and the problems behind them actually behave.',
+  lead: 'I approach technology from two complementary angles: engineering reliable software systems and using data to understand how those systems—and the problems behind them—actually behave.',
   paragraphs: [
-    'As a third-year undergraduate in Digital Technology & Innovation at Kasem Bundit University (GPA 3.62/4.00), much of my learning happens outside lecture slides by building real web applications, structuring relational databases, and writing Python code to explore and interpret datasets.',
+    'As a third-year undergraduate in Digital Technology & Innovation at Kasem Bundit University (GPA 3.62/4.00), much of my learning happens outside lecture slides—by building real web applications, structuring relational databases, and writing Python code to explore and interpret datasets.',
     'Over the past few years, I have developed community platforms, e-commerce workflows, and personal finance tools using PHP, MySQL, JavaScript, and modern CSS frameworks, while expanding into Django, Laravel, and React. Completing IBM’s Data Science with Python course on Coursera further sharpened my analytical foundation and confirmed my interest in combining software engineering with data science.',
     'Looking ahead to graduation in February 2028, I am actively preparing for international research programs, technical internships, and collaborative engineering environments where I can keep learning and contribute to meaningful, well-built projects.',
   ],
@@ -110,6 +110,7 @@ export const capabilities = [
     ],
     technologies: ['HTML5 & CSS3', 'JavaScript', 'React', 'Tailwind CSS', 'Bootstrap'],
     relatedProjects: [
+      { title: 'Student Connect', href: '#projects' },
       { title: 'Vanta Tech', href: '#projects' },
       { title: 'Afaaf Store', href: '#projects' },
       { title: "Myanmar Da'wah Center", href: '#projects' },
@@ -127,10 +128,11 @@ export const capabilities = [
       'CRUD applications & database-driven websites',
       'Authentication systems & admin dashboards',
       'E-commerce functionality & inventory management',
-      'API integrations (e.g., automated Telegram notifications)',
+      'API integrations (e.g., REST APIs & Telegram notifications)',
     ],
     technologies: ['PHP', 'Laravel', 'Django', 'MySQL'],
     relatedProjects: [
+      { title: 'Student Connect', href: '#projects' },
       { title: 'Afaaf Store', href: '#projects' },
       { title: "Myanmar Da'wah Center", href: '#projects' },
       { title: 'Expense Tracker', href: '#projects' },
@@ -150,7 +152,12 @@ export const capabilities = [
       'Data visualization fundamentals',
       'Data-driven problem-solving',
     ],
-    technologies: ['Python', 'Data Analysis Fundamentals', 'Data Exploration', 'Data Visualization Fundamentals'],
+    technologies: [
+      'Python',
+      'Data Analysis Fundamentals',
+      'Data Exploration',
+      'Data Visualization Fundamentals',
+    ],
     relatedProjects: [],
     note: 'Developing foundational analytical skills through university coursework and IBM’s Data Science with Python program.',
     accent: 'navy',
@@ -182,29 +189,6 @@ export const capabilities = [
       { title: 'Vanta Tech', href: '#projects' },
     ],
     accent: 'light',
-  },
-  {
-    id: 'student-connect',
-    number: '05',
-    title: 'Student Connect',
-    category: 'University Collaboration Platform',
-    context: 'Full-Stack Web Application · KBU',
-    overview:
-      'A web-based collaboration platform for Kasem Bundit University students to discover projects, match with teammates across experience levels, and work together inside private team workspaces.',
-    features: [
-      'Filtered project discovery & system-based team matching',
-      'Role-based authentication & member approval',
-      'Private team workspace with group chat',
-      'Task management & team file sharing',
-      'Multi-language support (English, Thai, Simplified Chinese)',
-    ],
-    tech: ['React', 'Vite', 'Python', 'Django', 'Django REST Framework'],
-    // Add live or repository links here when published
-    liveUrl: null,
-    githubUrl: null,
-    image: null,
-    visualType: 'student-connect',
-    layout: 'featured',
   },
 ];
 
@@ -294,6 +278,28 @@ export const projects = [
     visualType: 'expense',
     layout: 'wide',
   },
+  {
+    id: 'student-connect',
+    number: '05',
+    title: 'Student Connect',
+    category: 'University Collaboration Platform',
+    context: 'Full-Stack Web Application · KBU',
+    overview:
+      'A web-based collaboration platform for Kasem Bundit University students to discover projects, match with teammates across experience levels, and work together inside private team workspaces.',
+    features: [
+      'Filtered project discovery & system-based team matching',
+      'Role-based authentication & member approval',
+      'Private team workspace with group chat',
+      'Task management & team file sharing',
+      'Multi-language support (English, Thai, Simplified Chinese)',
+    ],
+    tech: ['React', 'Vite', 'Python', 'Django', 'Django REST Framework'],
+    liveUrl: null,
+    githubUrl: null,
+    image: null,
+    visualType: 'student-connect',
+    layout: 'featured',
+  },
 ];
 
 export const academicProjects = [
@@ -305,7 +311,6 @@ export const academicProjects = [
     summary:
       'Formal software engineering documentation covering requirements analysis, system architecture, and structured design specifications.',
     deliverables: ['SRS Documentation', 'System Diagrams', 'Architecture Planning'],
-    // Keep null while repo is private; paste your GitHub repo URL once public
     githubUrl: null,
   },
   {
