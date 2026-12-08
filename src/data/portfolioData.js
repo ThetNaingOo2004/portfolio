@@ -183,6 +183,29 @@ export const capabilities = [
     ],
     accent: 'light',
   },
+  {
+    id: 'student-connect',
+    number: '05',
+    title: 'Student Connect',
+    category: 'University Collaboration Platform',
+    context: 'Full-Stack Web Application · KBU',
+    overview:
+      'A web-based collaboration platform for Kasem Bundit University students to discover projects, match with teammates across experience levels, and work together inside private team workspaces.',
+    features: [
+      'Filtered project discovery & system-based team matching',
+      'Role-based authentication & member approval',
+      'Private team workspace with group chat',
+      'Task management & team file sharing',
+      'Multi-language support (English, Thai, Simplified Chinese)',
+    ],
+    tech: ['React', 'Vite', 'Python', 'Django', 'Django REST Framework'],
+    // Add live or repository links here when published
+    liveUrl: null,
+    githubUrl: null,
+    image: null,
+    visualType: 'student-connect',
+    layout: 'featured',
+  },
 ];
 
 export const projects = [

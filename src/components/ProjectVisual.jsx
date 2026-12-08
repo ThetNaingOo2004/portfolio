@@ -1,5 +1,20 @@
 import React from 'react';
-import { Calendar, MessageSquare, Bell, ShoppingBag, Send, Layers, FileDown, Filter, Lock } from 'lucide-react';
+import {
+  Calendar,
+  MessageSquare,
+  Bell,
+  ShoppingBag,
+  Send,
+  Layers,
+  FileDown,
+  Filter,
+  Lock,
+  Users,
+  CheckSquare,
+  FolderOpen,
+  Globe,
+  ShieldCheck,
+} from 'lucide-react';
 
 export default function ProjectVisual({ project }) {
   if (project.image) {
@@ -15,7 +30,6 @@ export default function ProjectVisual({ project }) {
     );
   }
 
-  // Bespoke editorial UI mockups tailored to each project's actual functionality
   if (project.visualType === 'dawah') {
     return (
       <div className="w-full h-full min-h-[260px] bg-navy-900 p-6 sm:p-8 flex flex-col justify-between text-ice-50 relative overflow-hidden">
@@ -110,6 +124,50 @@ export default function ProjectVisual({ project }) {
 
         <div className="text-[11px] font-mono text-slateink">
           Static Architecture · HTML / CSS / JS
+        </div>
+      </div>
+    );
+  }
+
+  if (project.visualType === 'student-connect') {
+    return (
+      <div className="w-full h-full min-h-[260px] bg-navy-900 p-6 sm:p-8 flex flex-col justify-between text-ice-50 relative overflow-hidden">
+        <div className="flex items-center justify-between border-b border-white/15 pb-3">
+          <div className="flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-ice-300" />
+            <span className="font-mono text-xs text-ice-200">KBU Student Connect</span>
+          </div>
+          <span className="inline-flex items-center gap-1 font-mono text-[11px] px-2.5 py-0.5 rounded bg-white/10 text-ice-200">
+            <Globe className="w-3 h-3" /> EN · TH · 中文
+          </span>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3 my-6">
+          <div className="bg-white/10 border border-white/10 rounded-xl p-3.5">
+            <Users className="w-4 h-4 text-ice-300 mb-2" />
+            <p className="font-display text-xs sm:text-sm font-bold">Team Matching</p>
+            <p className="text-[11px] text-ice-200/75 mt-0.5">Discovery & filtered search</p>
+          </div>
+          <div className="bg-white/10 border border-white/10 rounded-xl p-3.5">
+            <MessageSquare className="w-4 h-4 text-ice-300 mb-2" />
+            <p className="font-display text-xs sm:text-sm font-bold">Private Workspace</p>
+            <p className="text-[11px] text-ice-200/75 mt-0.5">Approved-member chat</p>
+          </div>
+          <div className="bg-white/10 border border-white/10 rounded-xl p-3.5">
+            <CheckSquare className="w-4 h-4 text-ice-300 mb-2" />
+            <p className="font-display text-xs sm:text-sm font-bold">Task Tracking</p>
+            <p className="text-[11px] text-ice-200/75 mt-0.5">Role-based workflows</p>
+          </div>
+          <div className="bg-white/10 border border-white/10 rounded-xl p-3.5">
+            <FolderOpen className="w-4 h-4 text-ice-300 mb-2" />
+            <p className="font-display text-xs sm:text-sm font-bold">File Sharing</p>
+            <p className="text-[11px] text-ice-200/75 mt-0.5">Centralized team assets</p>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between text-[11px] font-mono text-ice-300/80">
+          <span>React + Vite · Django REST</span>
+          <span>Role-Based Auth</span>
         </div>
       </div>
     );
