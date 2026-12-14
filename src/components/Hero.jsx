@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDownRight, FileText, Github, Linkedin, Mail, MapPin } from 'lucide-react';
+import { ArrowDownRight, FileText, Github, Linkedin, Mail, MapPin, Trophy } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 import Sparkle from './ui/Sparkle';
 import { TopRightWave, BottomLeftWave } from './ui/WaveAccent';
@@ -12,7 +12,6 @@ export default function Hero({ onOpenCV, onCopyEmail }) {
       className="relative pt-28 pb-16 sm:pt-32 sm:pb-24 overflow-hidden"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        {/* Main Editorial Sheet Container — inspired by reference presentation board */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
@@ -40,12 +39,22 @@ export default function Hero({ onOpenCV, onCopyEmail }) {
 
           {/* Center Hero Composition */}
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center px-6 sm:px-10 py-10 sm:py-14">
-            {/* Left Typography & Actions */}
             <div className="lg:col-span-7">
-              <div className="relative inline-block mb-4">
+              {personalInfo.awardHighlight && (
+                <a
+                  href={personalInfo.awardHighlight.href}
+                  className="inline-flex items-center gap-2 px-3.5 py-1.5 mb-5 rounded-full bg-navy-900 text-ice-50 text-xs font-mono font-medium tracking-wide hover:bg-navy-800 transition-colors shadow-sm"
+                >
+                  <Trophy className="w-3.5 h-3.5 text-ice-300 shrink-0" />
+                  <span>{personalInfo.awardHighlight.label}</span>
+                  <span aria-hidden="true" className="text-ice-300">→</span>
+                </a>
+              )}
+
+              <div className="relative block mb-3">
                 <Sparkle className="w-4 h-4 text-cobalt-600 absolute -top-2 -left-5 hidden sm:block" />
                 <p className="font-mono text-xs sm:text-sm text-cobalt-600 font-medium tracking-wide">
-                  Software Engineering · Data Analysis · Data Science
+                  Full-Stack Software Engineering · Data Analysis · Data Science
                 </p>
               </div>
 
@@ -60,7 +69,6 @@ export default function Hero({ onOpenCV, onCopyEmail }) {
                 {personalInfo.intro}
               </p>
 
-              {/* Primary & Secondary Actions */}
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <a
                   href="#projects"
@@ -95,7 +103,6 @@ export default function Hero({ onOpenCV, onCopyEmail }) {
                   />
                 </div>
 
-                {/* Subtle Academic Caption Card */}
                 <div className="mt-3 flex items-center justify-between px-4 py-2.5 bg-white/95 border border-navy-900/10 rounded-xl text-xs">
                   <span className="font-semibold text-navy-900">Kasem Bundit University</span>
                   <span className="font-mono text-cobalt-600 font-medium">GPA {personalInfo.gpa}</span>
@@ -104,7 +111,7 @@ export default function Hero({ onOpenCV, onCopyEmail }) {
             </div>
           </div>
 
-          {/* Bottom Contact Strip — directly echoing the pipe-separated footer strip of the reference */}
+          {/* Bottom Contact Strip */}
           <div className="relative z-10 bg-white/80 border-t border-navy-900/10 px-6 sm:px-10 py-4">
             <div className="flex flex-wrap items-center justify-between gap-y-3 gap-x-6 text-xs sm:text-sm text-navy-900">
               <a

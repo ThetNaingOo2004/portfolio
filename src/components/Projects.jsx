@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Github, Check, ChevronDown, Lock } from 'lucide-react';
+import { ArrowUpRight, Github, Check, ChevronDown, Lock, Trophy } from 'lucide-react';
 import SectionHeader from './ui/SectionHeader';
 import ProjectVisual from './ProjectVisual';
 import { projects, academicProjects } from '../data/portfolioData';
@@ -12,9 +12,17 @@ function ProjectMeta({ project }) {
           <span className="font-mono text-xs font-semibold text-cobalt-600">
             {project.number} · {project.category}
           </span>
-          <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-ice-100 text-navy-900/80 border border-navy-900/10">
-            {project.context}
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            {project.badge && (
+              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-navy-900 text-ice-50">
+                <Trophy className="w-3 h-3 text-ice-300" />
+                {project.badge}
+              </span>
+            )}
+            <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-ice-100 text-navy-900/80 border border-navy-900/10">
+              {project.context}
+            </span>
+          </div>
         </div>
 
         <h3 className="font-display text-2xl font-extrabold tracking-tight text-navy-900 mb-3">
@@ -55,7 +63,7 @@ function ProjectMeta({ project }) {
           ))}
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-4">
           {project.liveUrl && (
             <a
               href={project.liveUrl}
@@ -63,7 +71,7 @@ function ProjectMeta({ project }) {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-navy-900 hover:text-cobalt-600 transition-colors"
             >
-              Live Website
+              Live Site
               <ArrowUpRight className="w-4 h-4" />
             </a>
           )}
@@ -75,7 +83,19 @@ function ProjectMeta({ project }) {
               className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-navy-900 hover:text-cobalt-600 transition-colors"
             >
               <Github className="w-4 h-4" />
-              Source
+              GitHub
+            </a>
+          )}
+          {project.eventUrl && (
+            <a
+              href={project.eventUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-cobalt-600 hover:text-navy-900 transition-colors"
+            >
+              <Trophy className="w-3.5 h-3.5" />
+              {project.eventLabel || 'Event'}
+              <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           )}
         </div>
@@ -94,13 +114,13 @@ export default function Projects() {
         <SectionHeader
           index="03 / Featured Projects"
           title="Selected Technical Work"
-          subtitle="Practical web systems built with React, Django, PHP, MySQL, and Tailwind CSS—solving real community, university, commerce, and finance needs."
+          subtitle="Award-winning hackathon builds and production web systems built with React, TypeScript, Supabase, Django, PHP, and MySQL."
         />
 
         <div className="space-y-8">
-          {/* 01 — Always visible on mobile & desktop */}
+          {/* 01 (KBYOU) — Always visible on mobile & desktop */}
           {featured && (
-            <article className="grid grid-cols-1 lg:grid-cols-12 bg-white border border-navy-900/12 rounded-2xl overflow-hidden shadow-editorial">
+            <article className="grid grid-cols-1 lg:grid-cols-12 bg-white border border-navy-900/15 rounded-2xl overflow-hidden shadow-editorial">
               <div className="lg:col-span-5">
                 <ProjectVisual project={featured} />
               </div>
@@ -110,7 +130,7 @@ export default function Projects() {
             </article>
           )}
 
-          {/* 02 to 05+ — Hidden on mobile until expanded; always visible on md+ */}
+          {/* 02 to 06 — Hidden on mobile until expanded; always visible on md+ */}
           <div className={`${showAllMobile ? 'block' : 'hidden md:block'} space-y-8`}>
             {(second || third) && (
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -148,7 +168,7 @@ export default function Projects() {
             {extraProjects.map((project) => (
               <article
                 key={project.id}
-                className="grid grid-cols-1 lg:grid-cols-12 bg-white border border-navy-900/12 rounded-2xl overflow-hidden shadow-editorial"
+                className="grid grid-cols-1 lg:grid-cols-12 bg-white border border-navy-900/12 rounded-2xl overflow-hidden shadow-card"
               >
                 <div className="lg:col-span-5">
                   <ProjectVisual project={project} />

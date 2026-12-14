@@ -14,6 +14,8 @@ import {
   FolderOpen,
   Globe,
   ShieldCheck,
+  Trophy,
+  Compass,
 } from 'lucide-react';
 
 export default function ProjectVisual({ project }) {
@@ -26,6 +28,97 @@ export default function ProjectVisual({ project }) {
           className="w-full h-full object-cover"
           loading="lazy"
         />
+      </div>
+    );
+  }
+
+  if (project.visualType === 'kbyou') {
+    return (
+      <div className="w-full h-full min-h-[280px] bg-navy-900 p-6 sm:p-8 flex flex-col justify-between text-ice-50 relative overflow-hidden">
+        <div className="flex items-center justify-between gap-2 border-b border-white/15 pb-3">
+          <div className="flex items-center gap-2">
+            <Trophy className="w-4 h-4 text-ice-300" />
+            <span className="font-mono text-xs text-ice-100 font-medium">kbyou.vercel.app</span>
+          </div>
+          <span className="inline-flex items-center gap-1 font-mono text-[11px] px-2.5 py-0.5 rounded bg-white/15 text-white">
+            <Globe className="w-3 h-3" /> TH · EN
+          </span>
+        </div>
+
+        <div className="my-6 space-y-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-mono text-ice-200">
+            <span>1st Place · KBU Hackathon 2026</span>
+            <span className="text-white/40">|</span>
+            <span>Team Projector X</span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="bg-white/10 border border-white/10 rounded-xl p-3.5">
+              <Compass className="w-4 h-4 text-ice-300 mb-2" />
+              <p className="font-display text-xs sm:text-sm font-bold">Activities</p>
+              <p className="text-[11px] text-ice-200/75 mt-0.5">Campus events feed</p>
+            </div>
+            <div className="bg-white/10 border border-white/10 rounded-xl p-3.5">
+              <Users className="w-4 h-4 text-ice-300 mb-2" />
+              <p className="font-display text-xs sm:text-sm font-bold">Buddy Match</p>
+              <p className="text-[11px] text-ice-200/75 mt-0.5">Shared interests</p>
+            </div>
+            <div className="bg-white/10 border border-white/10 rounded-xl p-3.5">
+              <MessageSquare className="w-4 h-4 text-ice-300 mb-2" />
+              <p className="font-display text-xs sm:text-sm font-bold">Group Chat</p>
+              <p className="text-[11px] text-ice-200/75 mt-0.5">Organizer-approved</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-ice-300/85">
+          <span>React · TypeScript · Supabase</span>
+          <span>PostgreSQL · Realtime · RLS</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (project.visualType === 'student-connect') {
+    return (
+      <div className="w-full h-full min-h-[260px] bg-navy-800 p-6 sm:p-8 flex flex-col justify-between text-ice-50 relative overflow-hidden">
+        <div className="flex items-center justify-between border-b border-white/15 pb-3">
+          <div className="flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-ice-300" />
+            <span className="font-mono text-xs text-ice-200">KBU Student Connect</span>
+          </div>
+          <span className="inline-flex items-center gap-1 font-mono text-[11px] px-2.5 py-0.5 rounded bg-white/10 text-ice-200">
+            <Globe className="w-3 h-3" /> EN · TH · 中文
+          </span>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3 my-6">
+          <div className="bg-white/10 border border-white/10 rounded-xl p-3.5">
+            <Users className="w-4 h-4 text-ice-300 mb-2" />
+            <p className="font-display text-xs sm:text-sm font-bold">Team Matching</p>
+            <p className="text-[11px] text-ice-200/75 mt-0.5">Discovery & filtered search</p>
+          </div>
+          <div className="bg-white/10 border border-white/10 rounded-xl p-3.5">
+            <MessageSquare className="w-4 h-4 text-ice-300 mb-2" />
+            <p className="font-display text-xs sm:text-sm font-bold">Private Workspace</p>
+            <p className="text-[11px] text-ice-200/75 mt-0.5">Approved-member chat</p>
+          </div>
+          <div className="bg-white/10 border border-white/10 rounded-xl p-3.5">
+            <CheckSquare className="w-4 h-4 text-ice-300 mb-2" />
+            <p className="font-display text-xs sm:text-sm font-bold">Task Tracking</p>
+            <p className="text-[11px] text-ice-200/75 mt-0.5">Role-based workflows</p>
+          </div>
+          <div className="bg-white/10 border border-white/10 rounded-xl p-3.5">
+            <FolderOpen className="w-4 h-4 text-ice-300 mb-2" />
+            <p className="font-display text-xs sm:text-sm font-bold">File Sharing</p>
+            <p className="text-[11px] text-ice-200/75 mt-0.5">Centralized team assets</p>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between text-[11px] font-mono text-ice-300/80">
+          <span>React + Vite · Django REST</span>
+          <span>Role-Based Auth</span>
+        </div>
       </div>
     );
   }
@@ -87,13 +180,13 @@ export default function ProjectVisual({ project }) {
           </div>
           <div className="bg-white rounded-xl p-3.5 border border-navy-900/10">
             <Send className="w-4 h-4 text-cobalt-600 mb-2" />
-            <p className="font-display text-xs font-bold">Telegram Alerts</p>
-            <p className="text-[11px] text-slateink mt-0.5">Instant order dispatch</p>
+            <p className="font-display text-xs font-bold">Telegram Bot</p>
+            <p className="text-[11px] text-slateink mt-0.5">Ordering & instant alerts</p>
           </div>
         </div>
 
         <div className="bg-white/90 rounded-lg px-3.5 py-2 border border-navy-900/10 flex items-center justify-between text-xs">
-          <span className="font-medium text-navy-900">Checkout Workflow</span>
+          <span className="font-medium text-navy-900">Deployed on Namecheap</span>
           <span className="font-mono text-[11px] text-cobalt-600">PHP + MySQL</span>
         </div>
       </div>
@@ -102,7 +195,7 @@ export default function ProjectVisual({ project }) {
 
   if (project.visualType === 'vanta') {
     return (
-      <div className="w-full h-full min-h-[240px] bg-ice-50 p-6 flex flex-col justify-between text-navy-900 bg-editorial-grid border-b border-navy-900/10">
+      <div className="w-full h-full min-h-[240px] bg-ice-50 p-6 flex flex-col justify-between text-navy-900 bg-editorial-grid border-b lg:border-b-0 lg:border-r border-navy-900/10">
         <div className="flex items-center justify-between">
           <span className="font-mono text-xs text-cobalt-600">vantatech.site</span>
           <Layers className="w-4 h-4 text-navy-900/60" />
@@ -110,7 +203,7 @@ export default function ProjectVisual({ project }) {
 
         <div className="my-6">
           <p className="font-mono text-[11px] uppercase tracking-widest text-cobalt-600 mb-1">
-            Digital & Education
+            Web & Teaching Services
           </p>
           <p className="font-display text-2xl font-extrabold tracking-tight text-navy-900">
             Vanta Tech
@@ -123,51 +216,7 @@ export default function ProjectVisual({ project }) {
         </div>
 
         <div className="text-[11px] font-mono text-slateink">
-          Static Architecture · HTML / CSS / JS
-        </div>
-      </div>
-    );
-  }
-
-  if (project.visualType === 'student-connect') {
-    return (
-      <div className="w-full h-full min-h-[260px] bg-navy-900 p-6 sm:p-8 flex flex-col justify-between text-ice-50 relative overflow-hidden">
-        <div className="flex items-center justify-between border-b border-white/15 pb-3">
-          <div className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-ice-300" />
-            <span className="font-mono text-xs text-ice-200">KBU Student Connect</span>
-          </div>
-          <span className="inline-flex items-center gap-1 font-mono text-[11px] px-2.5 py-0.5 rounded bg-white/10 text-ice-200">
-            <Globe className="w-3 h-3" /> EN · TH · 中文
-          </span>
-        </div>
-
-        <div className="grid grid-cols-2 gap-3 my-6">
-          <div className="bg-white/10 border border-white/10 rounded-xl p-3.5">
-            <Users className="w-4 h-4 text-ice-300 mb-2" />
-            <p className="font-display text-xs sm:text-sm font-bold">Team Matching</p>
-            <p className="text-[11px] text-ice-200/75 mt-0.5">Discovery & filtered search</p>
-          </div>
-          <div className="bg-white/10 border border-white/10 rounded-xl p-3.5">
-            <MessageSquare className="w-4 h-4 text-ice-300 mb-2" />
-            <p className="font-display text-xs sm:text-sm font-bold">Private Workspace</p>
-            <p className="text-[11px] text-ice-200/75 mt-0.5">Approved-member chat</p>
-          </div>
-          <div className="bg-white/10 border border-white/10 rounded-xl p-3.5">
-            <CheckSquare className="w-4 h-4 text-ice-300 mb-2" />
-            <p className="font-display text-xs sm:text-sm font-bold">Task Tracking</p>
-            <p className="text-[11px] text-ice-200/75 mt-0.5">Role-based workflows</p>
-          </div>
-          <div className="bg-white/10 border border-white/10 rounded-xl p-3.5">
-            <FolderOpen className="w-4 h-4 text-ice-300 mb-2" />
-            <p className="font-display text-xs sm:text-sm font-bold">File Sharing</p>
-            <p className="text-[11px] text-ice-200/75 mt-0.5">Centralized team assets</p>
-          </div>
-        </div>
-
-        <div className="flex items-center justify-between text-[11px] font-mono text-ice-300/80">
-          <span>React + Vite · Django REST</span>
-          <span>Role-Based Auth</span>
+          React JS · Tailwind CSS · HTML / CSS
         </div>
       </div>
     );

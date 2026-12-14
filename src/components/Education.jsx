@@ -1,18 +1,96 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { GraduationCap, Award } from 'lucide-react';
+import { GraduationCap, Award, Trophy, ArrowUpRight, Github } from 'lucide-react';
 import SectionHeader from './ui/SectionHeader';
-import { educationList, certificationsList } from '../data/portfolioData';
+import { educationList, certificationsList, awardsList } from '../data/portfolioData';
 
 export default function Education() {
   return (
     <section id="education" className="py-16 sm:py-24 bg-ice-50/70 border-y border-navy-900/10">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <SectionHeader
-          index="04 / Academic Foundation"
-          title="Education & Certifications"
-          subtitle="Formal university education paired with focused technical and language coursework."
+          index="04 / Academic Foundation & Honors"
+          title="Awards, Education & Certifications"
+          subtitle="Hackathon recognition paired with formal university education and focused technical certifications."
         />
+
+        {/* Featured Honors & Awards Banner */}
+        {awardsList && awardsList.length > 0 && (
+          <div className="mb-12 space-y-5">
+            {awardsList.map((award) => (
+              <motion.div
+                key={award.id}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.45 }}
+                className="bg-navy-900 text-ice-50 rounded-2xl p-6 sm:p-8 shadow-editorial border border-navy-800"
+              >
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                  <div className="max-w-2xl">
+                    <div className="flex flex-wrap items-center gap-2.5 mb-3">
+                      <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold px-3 py-1 rounded-full bg-white/15 text-white">
+                        <Trophy className="w-3.5 h-3.5 text-ice-300" />
+                        {award.rank}
+                      </span>
+                      <span className="font-mono text-xs text-ice-300">
+                        {award.date} · {award.team}
+                      </span>
+                    </div>
+
+                    <h3 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                      {award.title} — {award.project}
+                    </h3>
+                    <p className="text-xs sm:text-sm font-medium text-ice-200 mt-1">
+                      {award.organization}
+                    </p>
+                    <p className="text-sm text-ice-200/85 mt-3 leading-relaxed">
+                      {award.summary}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap lg:flex-col items-start lg:items-end gap-3 shrink-0">
+                    {award.eventUrl && (
+                      <a
+                        href={award.eventUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-navy-900 text-xs font-semibold hover:bg-ice-100 transition-colors"
+                      >
+                        hackathon.kbu.ac.th
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                    <div className="flex items-center gap-4 text-xs font-medium text-ice-200">
+                      {award.demoUrl && (
+                        <a
+                          href={award.demoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 hover:text-white transition-colors"
+                        >
+                          Live Demo
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+                      {award.repoUrl && (
+                        <a
+                          href={award.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 hover:text-white transition-colors"
+                        >
+                          <Github className="w-3.5 h-3.5" />
+                          Source Repo
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
           {/* Education Timeline */}

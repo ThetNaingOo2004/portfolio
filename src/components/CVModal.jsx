@@ -3,6 +3,7 @@ import { X, Download, Printer } from 'lucide-react';
 import {
   personalInfo,
   educationList,
+  awardsList,
   certificationsList,
   skillCategories,
   projects,
@@ -77,7 +78,8 @@ export default function CVModal({ isOpen, onClose }) {
             <h3 className="font-display text-2xl font-extrabold">{personalInfo.name}</h3>
             <p className="text-sm text-cobalt-600 font-medium mt-1">{personalInfo.roleLine}</p>
             <p className="text-xs text-slateink mt-2">
-              {personalInfo.location} · {personalInfo.email} · github.com/{personalInfo.githubHandle}
+              {personalInfo.phone ? `${personalInfo.phone} · ` : ''}
+              {personalInfo.email} · {personalInfo.location} · github.com/{personalInfo.githubHandle}
             </p>
           </div>
 
@@ -100,6 +102,29 @@ export default function CVModal({ isOpen, onClose }) {
             </div>
           </div>
 
+          {awardsList && awardsList.length > 0 && (
+            <div>
+              <h4 className="font-mono text-xs uppercase tracking-widest text-cobalt-600 mb-3">
+                Awards
+              </h4>
+              <div className="space-y-2.5">
+                {awardsList.map((award) => (
+                  <div key={award.id} className="flex flex-col sm:flex-row sm:justify-between gap-1">
+                    <div>
+                      <p className="font-semibold text-sm">
+                        {award.rank}, {award.title}
+                      </p>
+                      <p className="text-xs text-slateink">
+                        {award.organization} — {award.team} ({award.project})
+                      </p>
+                    </div>
+                    <span className="font-mono text-xs text-slateink">{award.date}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           <div>
             <h4 className="font-mono text-xs uppercase tracking-widest text-cobalt-600 mb-3">
               Skills & Certifications
@@ -108,13 +133,11 @@ export default function CVModal({ isOpen, onClose }) {
               {skillCategories.map((cat) => (
                 <p key={cat.id}>
                   <strong className="text-navy-900">{cat.title}:</strong>{' '}
-                  <span className="text-slateink">
-                    {cat.text || cat.items.join(', ')}
-                  </span>
+                  <span className="text-slateink">{cat.text || cat.items.join(', ')}</span>
                 </p>
               ))}
               <p>
-                <strong className="text-navy-900">Certifications & Training:</strong>{' '}
+                <strong className="text-navy-900">Certifications:</strong>{' '}
                 <span className="text-slateink">
                   {certificationsList
                     .map((cert) => `${cert.title}, ${cert.issuer} (${cert.year})`)
