@@ -26,7 +26,7 @@ export const personalInfo = {
     href: '#projects',
   },
   // Update to your actual photo filename in public/assets/
-  profileImage: './assets/profile-placeholder.svg',
+  profileImage: './assets/profile.jpg',
   // Place Thet_Naing_Oo_CV_Education_Focus.pdf inside public/assets/
   cvUrl: './assets/Thet_Naing_Oo_CV.pdf',
 };
