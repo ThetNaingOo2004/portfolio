@@ -114,7 +114,7 @@ export default function Projects() {
         <SectionHeader
           index="03 / Featured Projects"
           title="Selected Technical Work"
-          subtitle="Award-winning hackathon builds and production web systems built with React, TypeScript, Supabase, Django, PHP, and MySQL."
+          subtitle="Award-winning hackathon builds, containerized APIs, applied AI/RAG systems, and live production web platforms."
         />
 
         <div className="space-y-8">
@@ -130,7 +130,7 @@ export default function Projects() {
             </article>
           )}
 
-          {/* 02 to 06 — Hidden on mobile until expanded; always visible on md+ */}
+          {/* 02 to 09 — Hidden on mobile until expanded; always visible on md+ */}
           <div className={`${showAllMobile ? 'block' : 'hidden md:block'} space-y-8`}>
             {(second || third) && (
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -216,7 +216,7 @@ export default function Projects() {
                 </h3>
               </div>
               <p className="text-xs sm:text-sm text-slateink max-w-sm">
-                Repositories are kept private during the active semester and will be published upon completion.
+                Some repositories remain private during the active semester and are published upon completion.
               </p>
             </div>
 
