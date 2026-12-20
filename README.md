@@ -1,15 +1,31 @@
 # Thet Naing Oo — Personal Portfolio Website
-https://thetnaingoo2004.github.io/portfolio/
 
-A responsive, editorial personal portfolio built with **React**, **Vite**, **Tailwind CSS**, **Framer Motion**, and **Lucide React**.
+Live at **[thetnaingoo2004.github.io/portfolio](https://thetnaingoo2004.github.io/portfolio/)** · Automatically deployed via GitHub Actions on push to `main`.
 
-## Quick Start
+A responsive, editorial developer portfolio built with **React 18**, **Vite 6**, **Tailwind CSS**, **Framer Motion**, and **Lucide React**.
+
+---
+
+## Featured Projects Showcased
+
+| # | Project | Stack | Links |
+| :-: | :--- | :--- | :--- |
+| 01 | **KBYOU** *(1st Place · KBU Hackathon 2026)* | React 19, TypeScript, Tailwind v4, Supabase, PostgreSQL, Vitest | [Repo](https://github.com/ThetNaingOo2004/KBYou) · [Live](https://kbyou-lovat.vercel.app) |
+| 02 | **ParcelTrack** | React 19, TypeScript, FastAPI, PostgreSQL 17, Redis 7, Docker, Pytest | [Repo](https://github.com/ThetNaingOo2004/parceltrack) |
+| 03 | **SupportPulse RAG** | Python, FastAPI, ChromaDB, BM25+, Telegram Bot, SQLite, Pytest | [Repo](https://github.com/ThetNaingOo2004/RAG-testing-) |
+| 04 | **Student Connect (KBU)** | React, Vite, Django, DRF, JWT, EN/TH/ZH i18n | [Repo](https://github.com/ThetNaingOo2004/student-connect) |
+| 05 | **EventHub API** | Python, Django 5, DRF, django-filter, Postman | [Repo](https://github.com/ThetNaingOo2004/event_hub) |
+| 06–09 | **Live & Production Work** | Afaaf Store, Myanmar Da'wah Center, Vanta Tech, Expense Tracker | Live links on site |
+
+---
+
+## Local Development
 
 ```bash
 # 1. Install dependencies
 npm install
 
-# 2. Start local development server
+# 2. Start dev server
 npm run dev
 
 # 3. Build for production
@@ -19,23 +35,19 @@ npm run build
 ## Project Structure
 
 ```text
-thet-naing-oo-portfolio/
+portfolio/
+├── .github/workflows/deploy.yml   # GitHub Pages CI/CD
 ├── index.html
-├── package.json
-├── vite.config.js
-├── tailwind.config.js
-├── postcss.config.js
 ├── public/
 │   ├── favicon.svg
 │   └── assets/
-│       ├── profile-placeholder.svg
-│       └── README.txt
+│       ├── profile.jpg
+│       └── Thet_Naing_Oo_CV.pdf
 └── src/
     ├── main.jsx
     ├── App.jsx
     ├── index.css
-    ├── data/
-    │   └── portfolioData.js
+    ├── data/portfolioData.js
     └── components/
         ├── Navbar.jsx
         ├── Hero.jsx
@@ -49,14 +61,4 @@ thet-naing-oo-portfolio/
         ├── Footer.jsx
         ├── CVModal.jsx
         └── ui/
-            ├── SectionHeader.jsx
-            ├── Sparkle.jsx
-            └── WaveAccent.jsx
 ```
-
-## Customization Checklist
-
-1. **Email Address**: Update `personalInfo.email` and set `emailIsPlaceholder: false` in `src/data/portfolioData.js`.
-2. **Profile Portrait**: Place your image in `public/assets/profile.jpg` and update `personalInfo.profileImage` in `src/data/portfolioData.js`.
-3. **CV PDF**: Place your PDF in `public/assets/Thet_Naing_Oo_CV.pdf` and update `personalInfo.cvUrl` in `src/data/portfolioData.js`.
-4. **Project Screenshots**: Optionally add real screenshots in `public/assets/` and assign them to each project's `image` property in `src/data/portfolioData.js`.
