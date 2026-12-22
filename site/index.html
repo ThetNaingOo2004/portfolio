@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thet Naing Oo, full-stack developer in Bangkok</title>
+  <meta name="description" content="Thet Naing Oo is a full-stack developer and Digital Technology student in Bangkok, and winner of KBU Hackathon 2026. Try three of the projects right on the page.">
+  <meta name="theme-color" content="#8fbbee">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Thet Naing Oo, full-stack developer">
+  <meta property="og:description" content="Winner of KBU Hackathon 2026. Try three of the projects right on the page.">
+  <meta property="og:image" content="https://thetnaingoo2004.github.io/portfolio/assets/portrait.webp">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to projects</a>
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <a class="logo" href="#home">Thet Naing Oo</a>
+    <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="#work">Projects</a><a href="#skills">Skills</a><a href="#github">GitHub</a><a href="#background">Background</a><a href="#contact">Contact</a>
+      <a class="cv" href="assets/Thet_Naing_Oo_CV.pdf" target="_blank" rel="noopener">CV</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero sky" id="home">
+      <div class="in">
+        <h1 class="name" aria-label="Thet Naing Oo">Thet Naing Oo</h1>
+        <div class="hero-text">
+          <p class="lead">I build full-stack web apps, and I care about the part users never see: what happens when forty people press the same button at once.</p>
+          <div class="actions"><a class="btn" href="#kbyou">Try my projects</a><a class="btn line" href="assets/Thet_Naing_Oo_CV.pdf" target="_blank" rel="noopener">Read my CV</a></div>
+        </div>
+        <div class="hero-visual"><div class="portrait-stage"><div class="portrait-wrap"><img src="assets/portrait.webp" width="900" height="1131" alt="Thet Naing Oo taking a mirror photo in a light blue shirt"></div></div></div>
+        <ul class="facts">
+          <li><b>1st place</b>KBU Hackathon 2026, with a team of six</li>
+          <li><b>Open to work</b>Internships, research and entry-level roles</li>
+          <li><b>Bangkok</b>B.Sc. Digital Technology, graduating 2027, GPA 3.62</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="white intro" id="work">
+      <div class="in">
+        <h2>Three projects you can try right here</h2>
+        <p>Each demo follows the same rules as the real project’s code, rewritten to run in your browser. Press the buttons, and try to break them.</p>
+      </div>
+    </section>
+
+    <article class="white project" id="kbyou">
+      <div class="in">
+        <div class="about-project">
+          <h3>KBYOU</h3>
+          <p class="what">A campus app in Thai and English for finding activities and people to do them with. Six of us built it in 48 hours and won KBU Hackathon 2026.</p>
+          <p>Popular activities fill up in seconds. If two students read “one seat left” at the same moment, both get in. The database locks the activity while each person joins, so it can never be overbooked.</p>
+          <ul class="points"><li>Buddy matches stay private until both people accept</li><li>Access rules on all 12 database tables</li><li>Group chat only for people who registered</li></ul>
+          <p class="stack">React 19, TypeScript, Supabase, PostgreSQL, Tailwind CSS, Vitest</p>
+          <p class="links"><a href="https://kbyou-lovat.vercel.app" target="_blank" rel="noopener">Open the live app</a><a href="https://github.com/ThetNaingOo2004/KBYou" target="_blank" rel="noopener">Read the code</a></p>
+        </div>
+        <div class="demo">
+          <div class="stage" id="stage-kbyou" aria-hidden="true"></div>
+          <div class="panel">
+            <div class="row"><button class="btn" id="join">40 students press Join</button>
+              <label class="switch"><input type="checkbox" id="lock" checked><span></span>Database lock on</label></div>
+            <p class="readout" id="join-out" role="status">24 seats, 40 students waiting. Press Join, then try it with the lock off.</p>
+          </div>
+        </div>
+        <figure class="shot"><a href="https://kbyou-lovat.vercel.app" target="_blank" rel="noopener"><img src="assets/kbyou.webp" width="1500" height="1008" loading="lazy" alt="KBYOU home page: More than classmates, with a basketball mini game and activity categories"></a></figure>
+      </div>
+    </article>
+
+    <article class="sky project flip" id="support">
+      <div class="in">
+        <div class="about-project">
+          <h3>SupportPulse</h3>
+          <p class="what">A customer support assistant that answers from your own documents, on Telegram and the web, and hands over to a person when it should.</p>
+          <p>Keyword search is good at exact codes like ERR_403. Vector search is good at loosely worded questions. SupportPulse runs both and combines the rankings, so either kind of question finds the right page.</p>
+          <ul class="points"><li>Reads PDF, Markdown, CSV, JSON and HTML</li><li>Works with Gemini, OpenAI, Ollama, or fully offline</li><li>Support staff reply from Telegram, straight to the customer</li></ul>
+          <p class="stack">Python, FastAPI, ChromaDB, BM25+, Telegram Bot API, SQLite, Pytest</p>
+          <p class="links"><a href="https://github.com/ThetNaingOo2004/RAG-testing-" target="_blank" rel="noopener">Read the code</a></p>
+        </div>
+        <div class="demo">
+          <div class="heads" aria-hidden="true"><span>Keyword</span><span>Vector</span><span>Combined</span></div>
+          <div class="stage" id="stage-support" aria-hidden="true"></div>
+          <div class="panel">
+            <label for="ask">Ask the sample help centre, and watch ten pages compete</label>
+            <input id="ask" type="search" value="my webhooks are timing out" autocomplete="off" spellcheck="false">
+            <div class="row chips" id="asks"><button>ERR_403</button><button>refund on a yearly plan</button><button>I lost my 2FA phone</button><button>how long does shipping abroad take</button></div>
+            <ol class="results" id="ask-out" aria-live="polite"></ol>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="white project" id="parcel">
+      <div class="in">
+        <div class="about-project">
+          <h3>ParcelTrack</h3>
+          <p class="what">A parcel tracking system with a dashboard and an API, all started with one Docker command.</p>
+          <p>A parcel can’t be delivered before it ships, and a delivered parcel can’t be cancelled. The API refuses any step out of order. Redis remembers each parcel so repeat lookups skip the database, and forgets it the moment something changes.</p>
+          <ul class="points"><li>Row locks stop two updates clashing</li><li>Versioned database changes with Alembic</li><li>Interactive API documentation</li></ul>
+          <p class="stack">React 19, TypeScript, FastAPI, PostgreSQL 17, Redis 7, Docker Compose, Nginx, Pytest</p>
+          <p class="links"><a href="https://github.com/ThetNaingOo2004/parceltrack" target="_blank" rel="noopener">Read the code</a></p>
+        </div>
+        <div class="demo">
+          <div class="stage" id="stage-parcel" aria-hidden="true"><span class="tag">Redis cache</span></div>
+          <div class="panel">
+            <div class="steps" id="steps" role="group" aria-label="Set parcel status">
+              <button data-to="PENDING">Pending</button><button data-to="PACKED">Packed</button><button data-to="SHIPPED">Shipped</button><button data-to="DELIVERED">Delivered</button>
+            </div>
+            <div class="row"><button class="btn line" data-to="CANCELLED" id="cancel">Cancel parcel</button><button class="btn line" id="read">Look up parcel</button><button class="btn line" id="fresh">New parcel</button></div>
+            <ol class="log" id="parcel-out" role="log"></ol>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="white more" id="more">
+      <div class="in">
+        <h2>More work</h2>
+        <ul class="work-list">
+          <li><a href="https://github.com/ThetNaingOo2004/student-connect" target="_blank" rel="noopener"><h3>Student Connect</h3><p>Helps students at my university find projects, match with teammates and work in private team spaces. In English, Thai and Chinese.</p><span>React, Django REST</span><i>Code</i></a></li>
+          <li><a href="https://github.com/ThetNaingOo2004/event_hub" target="_blank" rel="noopener"><h3>EventHub API</h3><p>An API for conferences and webinars, tuned so listing events doesn’t flood the database with queries. Checked with 11 Postman requests.</p><span>Django 5, REST Framework</span><i>Code</i></a></li>
+          <li><div><h3>Afaaf Store</h3><p>Online shop and point-of-sale system for a modest fashion brand, with stock control and orders sent to Telegram. I built and deployed all of it.</p><span>PHP, MySQL, Tailwind CSS</span><i>Jun to Oct 2026</i></div></li>
+          <li><div><h3>Vanta Tech</h3><p>Marketing site for a web development and teaching business.</p><span>React, Tailwind CSS</span><i>Jul to Oct 2026</i></div></li>
+          <li><div><h3>Myanmar Da’wah Center</h3><p>Community site with event listings, questions and answers, and subscriber updates.</p><span>PHP, MySQL, Bootstrap</span><i>Nov 2024 to Feb 2025</i></div></li>
+          <li><div><h3>Expense Tracker</h3><p>Personal finance app with accounts, filters and statements you can export as PDF.</p><span>PHP, MySQL, Tailwind CSS</span><i>Personal</i></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="night" id="skills">
+      <div class="in skills">
+        <div class="stage-track"><div class="stage" id="stage-skills" aria-hidden="true"></div></div>
+        <div>
+          <h2>From the screen down to the server</h2>
+          <ul class="layers">
+            <li><h3>Interfaces</h3><p>React, TypeScript, JavaScript, Tailwind CSS, Bootstrap, Vite</p><small>Used in KBYOU, ParcelTrack, Student Connect and Vanta Tech, in up to three languages.</small></li>
+            <li><h3>APIs and logic</h3><p>FastAPI, Django, REST Framework, PHP, Laravel, Flask</p><small>Used in ParcelTrack, SupportPulse, Student Connect, EventHub and Afaaf Store.</small></li>
+            <li><h3>Data and AI</h3><p>PostgreSQL, Supabase, Redis, MySQL, MongoDB, ChromaDB, Python data analysis</p><small>Access rules, migrations, caching and document search. IBM Data Science with Python, 2026.</small></li>
+            <li><h3>Shipping it</h3><p>Docker Compose, Nginx, Git, GitHub Actions, Vercel, Pytest, Vitest, Postman</p><small>From one-command local setups to automatic deployment.</small></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="night github" id="github">
+      <div class="in">
+        <h2>Most of this skyline went up since November</h2>
+        <p>Every tower is one of my public GitHub projects, oldest on the left. Taller means more code. Choose one to see what it is.</p>
+        <div class="stage" id="stage-github"><div class="towers" id="towers"></div></div>
+        <div class="axis" aria-hidden="true"><span>2023</span><span>December 2026</span></div>
+        <p class="tower-out" id="tower-out" role="status"></p>
+        <p class="links"><a href="https://github.com/ThetNaingOo2004" target="_blank" rel="noopener">See my GitHub profile</a></p>
+      </div>
+    </section>
+
+    <section class="white" id="background">
+      <div class="in background">
+        <div>
+          <h2>I started in Yangon and kept building</h2>
+          <p class="big">I learn best by shipping. I began with a web development diploma in Yangon, moved to Bangkok for my degree, and have been building for clients, classes and hackathons since.</p>
+          <ol class="timeline">
+            <li><time>December 2026</time><div><h3>1st place, KBU Hackathon 2026</h3><p>Built and presented KBYOU with Team Projector X to a panel of professors.</p></div></li>
+            <li><time>2026</time><div><h3>IBM Data Science with Python</h3><p>Certificate, Coursera.</p></div></li>
+            <li><time>Graduating 2027</time><div><h3>B.Sc. Digital Technology and Innovation</h3><p>Kasem Bundit University, Bangkok. GPA 3.62 out of 4.00. Now studying software engineering, algorithms and application development.</p></div></li>
+            <li><time>2023</time><div><h3>Diploma in Web Development</h3><p>KMD Institute, Yangon.</p></div></li>
+          </ol>
+        </div>
+        <div class="side">
+          <div class="stage" id="stage-background" aria-hidden="true"></div>
+          <h3>I speak six languages</h3>
+          <p>Burmese is my first. I’m fluent in English, Urdu and Rohingya, and I know basic Arabic and Thai.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sky contact" id="contact">
+      <div class="in">
+        <div>
+          <h2>Have a hard problem? Let’s build it.</h2>
+          <p>I’m looking for an internship, a research project or a first full-time role, in Bangkok or remote.</p>
+          <div class="actions"><a class="btn" href="mailto:thetnaingoo1224@gmail.com">Email me</a><button class="btn line" id="copy">Copy my address</button></div>
+          <p class="links"><a href="https://www.linkedin.com/in/thet-naing-oo-7393ba28a" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/ThetNaingOo2004" target="_blank" rel="noopener">GitHub</a><a href="assets/Thet_Naing_Oo_CV.pdf" target="_blank" rel="noopener">CV</a></p>
+        </div>
+        <div class="stage" id="stage-contact" aria-hidden="true"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="sky"><div class="in"><span>Thet Naing Oo, Bangkok</span><a href="#home">Back to top</a></div></footer>
+
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+  <script src="scene.js"></script>
+</body>
+</html>

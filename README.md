@@ -1,64 +1,34 @@
-# Thet Naing Oo — Personal Portfolio Website
+<a href="https://thetnaingoo2004.github.io/portfolio/"><img src="./docs/banner.svg" width="100%" alt="Thet Naing Oo, full-stack developer in Bangkok and winner of KBU Hackathon 2026. Each block tower is one of my public repositories."></a>
 
-Live at **[thetnaingoo2004.github.io/portfolio](https://thetnaingoo2004.github.io/portfolio/)** · Automatically deployed via GitHub Actions on push to `main`.
+# My portfolio
 
-A responsive, editorial developer portfolio built with **React 18**, **Vite 6**, **Tailwind CSS**, **Framer Motion**, and **Lucide React**.
+**[Open the site](https://thetnaingoo2004.github.io/portfolio/)**
 
----
+It has three demos you can try in the browser. Each follows the same rules as the real project's code, rewritten in JavaScript:
 
-## Featured Projects Showcased
+- **[KBYOU](https://github.com/ThetNaingOo2004/KBYou)**: 40 students press Join for 24 seats, with the database lock on or off.
+- **[SupportPulse](https://github.com/ThetNaingOo2004/RAG-testing-)**: keyword and vector search compete, then combine.
+- **[ParcelTrack](https://github.com/ThetNaingOo2004/parceltrack)**: a parcel that can't skip a delivery step.
 
-| # | Project | Stack | Links |
-| :-: | :--- | :--- | :--- |
-| 01 | **KBYOU** *(1st Place · KBU Hackathon 2026)* | React 19, TypeScript, Tailwind v4, Supabase, PostgreSQL, Vitest | [Repo](https://github.com/ThetNaingOo2004/KBYou) · [Live](https://kbyou-lovat.vercel.app) |
-| 02 | **ParcelTrack** | React 19, TypeScript, FastAPI, PostgreSQL 17, Redis 7, Docker, Pytest | [Repo](https://github.com/ThetNaingOo2004/parceltrack) |
-| 03 | **SupportPulse RAG** | Python, FastAPI, ChromaDB, BM25+, Telegram Bot, SQLite, Pytest | [Repo](https://github.com/ThetNaingOo2004/RAG-testing-) |
-| 04 | **Student Connect (KBU)** | React, Vite, Django, DRF, JWT, EN/TH/ZH i18n | [Repo](https://github.com/ThetNaingOo2004/student-connect) |
-| 05 | **EventHub API** | Python, Django 5, DRF, django-filter, Postman | [Repo](https://github.com/ThetNaingOo2004/event_hub) |
-| 06–09 | **Live & Production Work** | Afaaf Store, Myanmar Da'wah Center, Vanta Tech, Expense Tracker | Live links on site |
+## How it's built
 
----
+Plain HTML, CSS and JavaScript. The 3D blocks are drawn with WebGL2, with no libraries and no build step. The page still works without 3D support and respects reduced-motion settings.
 
-## Local Development
+| Path | What it holds |
+| :-- | :-- |
+| `site/index.html`, `site/styles.css` | The page and its styles |
+| `site/logic.js` | The rules behind the three demos |
+| `site/app.js` | Menus, demos and scrolling |
+| `site/scene.js` | The 3D blocks |
+| `src/`, `public/` | The previous React version, no longer deployed |
+
+## Run it
+
+Open `site/index.html` in a browser. To run the tests:
 
 ```bash
-# 1. Install dependencies
-npm install
-
-# 2. Start dev server
-npm run dev
-
-# 3. Build for production
-npm run build
+cd site
+node --test
 ```
 
-## Project Structure
-
-```text
-portfolio/
-├── .github/workflows/deploy.yml   # GitHub Pages CI/CD
-├── index.html
-├── public/
-│   ├── favicon.svg
-│   └── assets/
-│       ├── profile.jpg
-│       └── Thet_Naing_Oo_CV.pdf
-└── src/
-    ├── main.jsx
-    ├── App.jsx
-    ├── index.css
-    ├── data/portfolioData.js
-    └── components/
-        ├── Navbar.jsx
-        ├── Hero.jsx
-        ├── About.jsx
-        ├── Skills.jsx
-        ├── Projects.jsx
-        ├── ProjectVisual.jsx
-        ├── Education.jsx
-        ├── ResearchInterests.jsx
-        ├── Contact.jsx
-        ├── Footer.jsx
-        ├── CVModal.jsx
-        └── ui/
-```
+A push to `main` runs the tests, then publishes `site/` to GitHub Pages.
