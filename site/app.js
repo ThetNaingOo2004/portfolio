@@ -81,6 +81,7 @@ joinBtn.onclick = async () => {
     if (!calm) { joinOut.classList.toggle('bad', joined > run.capacity); joinOut.textContent = `${joined} of ${run.capacity} seats taken`; await new Promise(q => setTimeout(q, 65)); }
   }
   if (run.over) say(joinOut, `${run.joined} students got in, but there are only ${run.capacity} seats. ${run.over} too many (in red). This is the bug the lock prevents.`, true);
+  else if (!lock.checked) say(joinOut, `Lucky run: exactly ${run.joined} got in, but nothing was stopping more. Press Join again.`);
   else say(joinOut, `Exactly ${run.joined} got in. The other ${run.refused} were told “Activity is fully booked”. Now try it with the lock off.`);
   joinBtn.disabled = lock.disabled = false;
 };
